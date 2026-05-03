@@ -119,20 +119,20 @@ startxref
       throw new Error("Document not saved to Supabase");
     }
 
-    // Verify claims in Supabase
-    const { data: claims, error: claimErr } = await supabaseClient
-      .from("claims")
-      .select("*")
-      .eq("document_id", docs[0].id)
-      .eq("user_id", signIn.user.id);
+    // Verify claims in MongoDB via backend API
+    const claimsResponse = await axios.get(`http://localhost:5000/api/documents/${response.data.document_id}`, {
+      headers: { Authorization: `Bearer ${signIn.session.access_token}` },
+      timeout: 60000,
+    });
 
+    const claims = claimsResponse.data?.claims || [];
     if (!claims || claims.length === 0) {
-      throw new Error("Claims not saved to Supabase");
+      throw new Error("Claims not saved to MongoDB");
     }
 
     console.log(`   ✓ PDF processed (${response.data.summary.total_claims} claims)`);
     console.log(`   ✓ Document saved to Supabase`);
-    console.log(`   ✓ ${claims.length} claims saved to Supabase`);
+    console.log(`   ✓ ${claims.length} claims saved to MongoDB`);
     console.log(`   ✓ User scoped: ${signIn.user.id}`);
   });
 

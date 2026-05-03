@@ -21,10 +21,12 @@ const {
 } = require("../services/uploadProgressService");
 const {
   insertDocument,
-  insertClaims,
   updateDocumentCounts,
   saveReportMetadata,
 } = require("../services/supabaseService");
+const {
+  saveClaimRecords,
+} = require("../services/claimRecordService");
 
 // 🔐 Safety caps
 const MAX_CLAIMS_DEFAULT = 25;
@@ -89,6 +91,26 @@ function buildClaimRows(results, documentId, userId) {
   }));
 }
 
+function parseBoolean(value, defaultValue = false) {
+  if (value == null) {
+    return defaultValue;
+  }
+
+  if (typeof value === "boolean") {
+    return value;
+  }
+
+  const normalized = String(value).trim().toLowerCase();
+  if (["1", "true", "yes", "on"].includes(normalized)) {
+    return true;
+  }
+  if (["0", "false", "no", "off"].includes(normalized)) {
+    return false;
+  }
+
+  return defaultValue;
+}
+
 router.post("/verify-document", supabaseAuth, upload.single("file"), async (req, res) => {
   const startTime = Date.now();
   let filePath = null;
@@ -101,6 +123,8 @@ router.post("/verify-document", supabaseAuth, upload.single("file"), async (req,
   const pipelineWarnings = [];
   let documentId = null;
   const jobId = req.get("x-vericore-job-id") || req.body?.job_id || randomUUID();
+  const storeSourceFile = parseBoolean(req.body?.store_source_file, false);
+  const storeReport = parseBoolean(req.body?.store_report, false);
 
   upsertJob(jobId, {
     status: "processing",
@@ -137,16 +161,21 @@ router.post("/verify-document", supabaseAuth, upload.single("file"), async (req,
 
     console.log(`[Document Verification] Processing: ${req.file.originalname}`);
 
-    // Immediately use the in-memory buffer and upload to S3
-    markJob("storing", 15, "Uploading source file", "The PDF is being uploaded to AWS S3.");
     const sourceBuffer = req.file.buffer;
-    sourceUpload = await uploadFileWithCategory(
-      sourceBuffer,
-      req.file.originalname,
-      req.file.mimetype,
-      "documents"
-    );
-    markJob("storing", 20, "Source file stored", "The original PDF is now stored in AWS S3.");
+
+    if (storeSourceFile) {
+      markJob("storing", 15, "Uploading source file", "The PDF is being uploaded to cloud storage.");
+      sourceUpload = await uploadFileWithCategory(
+        sourceBuffer,
+        req.file.originalname,
+        req.file.mimetype,
+        "documents"
+      );
+      markJob("storing", 20, "Source file stored", "The original PDF is now stored in cloud storage.");
+    } else {
+      pipelineWarnings.push("Source file upload skipped by user choice.");
+      markJob("storing", 20, "Source file skipped", "The original PDF was not uploaded to AWS S3.");
+    }
 
     // 1️⃣ Extract text from PDF (buffer-based)
     markJob("extracting", 30, "Extracting text", "The backend is reading the PDF buffer in memory.");
@@ -192,7 +221,7 @@ router.post("/verify-document", supabaseAuth, upload.single("file"), async (req,
     documentRecord = await insertDocument({
       user_id: req.user?.id || null,
       file_name: req.file.originalname,
-      file_url: sourceUpload.file_url,
+      file_url: sourceUpload?.file_url || null,
       total_claims: summary.total_claims,
       safe_count: summary.safe,
       risky_count: summary.risky,
@@ -203,8 +232,13 @@ router.post("/verify-document", supabaseAuth, upload.single("file"), async (req,
     documentId = documentRecord.record.id;
     markJob("saving", 80, "Saved document metadata", "Document metadata is now stored in Supabase.");
 
-    claimInsertResult = await insertClaims(buildClaimRows(results, documentId, req.user?.id));
-    markJob("saving", 88, "Saved claim metadata", "Claim rows are now stored in Supabase.");
+    claimInsertResult = await saveClaimRecords(
+      buildClaimRows(results, documentId, req.user?.id),
+      documentId,
+      req.user?.id,
+      req.file.originalname
+    );
+    markJob("saving", 88, "Saved claim records", "Claim rows are now stored in MongoDB.");
     await updateDocumentCounts(documentId);
 
     const reportBuffer = await generatePDFBuffer({
@@ -218,26 +252,31 @@ router.post("/verify-document", supabaseAuth, upload.single("file"), async (req,
 
     markJob("building", 92, "Building report", "The PDF report is being generated.");
 
-    try {
-      reportUpload = await uploadFileWithCategory(
-        reportBuffer,
-        `${documentId}-report.pdf`,
-        "application/pdf",
-        "reports",
-        documentId
-      );
-      markJob("building", 96, "Report uploaded", "The generated report is now stored in AWS S3.");
+    if (storeReport) {
+      try {
+        reportUpload = await uploadFileWithCategory(
+          reportBuffer,
+          `${documentId}-report.pdf`,
+          "application/pdf",
+          "reports",
+          documentId
+        );
+        markJob("building", 96, "Report uploaded", "The generated report is now stored in cloud storage.");
 
-      reportRecord = await saveReportMetadata({
-        document_id: documentId,
-        user_id: req.user?.id || null,
-        report_url: reportUpload.file_url,
-      });
-      markJob("building", 98, "Report metadata saved", "The report link is now stored in Supabase.");
-    } catch (reportErr) {
-      const message = `Report save skipped: ${reportErr.message}`;
-      console.warn(`[Document Verification] ${message}`);
-      pipelineWarnings.push(message);
+        reportRecord = await saveReportMetadata({
+          document_id: documentId,
+          user_id: req.user?.id || null,
+          report_url: reportUpload.file_url,
+        });
+        markJob("building", 98, "Report metadata saved", "The report link is now stored in Supabase.");
+      } catch (reportErr) {
+        const message = `Report save skipped: ${reportErr.message}`;
+        console.warn(`[Document Verification] ${message}`);
+        pipelineWarnings.push(message);
+      }
+    } else {
+      pipelineWarnings.push("Report upload skipped by user choice.");
+      markJob("building", 98, "Report skipped", "The generated report was not uploaded to AWS S3.");
     }
 
     const responsePayload = {

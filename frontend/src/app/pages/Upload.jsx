@@ -32,21 +32,21 @@ const processingSteps = [
   },
   {
     key: "storing",
-    label: "Store source file",
-    description: "The original PDF is uploaded to AWS S3.",
-    destination: "AWS S3",
+    label: "Store source file in cloud",
+    description: "The original PDF is uploaded to cloud storage.",
+    destination: "Cloud storage",
   },
   {
     key: "saving",
     label: "Save metadata",
-    description: "Document and claim metadata are written to Supabase.",
+    description: "Document summary data is written to Supabase.",
     destination: "Supabase",
   },
   {
     key: "building",
     label: "Build report",
-    description: "A PDF report is generated, uploaded, and linked back to the document.",
-    destination: "AWS S3 + Supabase",
+    description: "A PDF report is generated and can be uploaded to cloud storage if enabled.",
+    destination: "Cloud storage + Supabase",
   },
 ];
 function Upload() {
@@ -60,6 +60,8 @@ function Upload() {
   const [fileName, setFileName] = useState("");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
+  const [storeSourceFile, setStoreSourceFile] = useState(false);
+  const [storeReport, setStoreReport] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -144,6 +146,8 @@ function Upload() {
       formData.append("file", file);
       formData.append("max_claims", "25");
       formData.append("job_id", jobId);
+      formData.append("store_source_file", String(storeSourceFile));
+      formData.append("store_report", String(storeReport));
 
       statusPollRef.current = setInterval(async () => {
         try {
@@ -254,6 +258,34 @@ function Upload() {
                       Select PDF File
                     </Button>
 
+                    <div className="mt-6 w-full max-w-md space-y-3 rounded-xl border border-border bg-background/80 p-4 text-left">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={storeSourceFile}
+                          onChange={(e) => setStoreSourceFile(e.target.checked)}
+                          className="mt-1"
+                        />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Store source PDF in cloud</p>
+                          <p className="text-xs text-muted-foreground">Only enable this if you want the uploaded file kept in cloud storage.</p>
+                        </div>
+                      </label>
+
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={storeReport}
+                          onChange={(e) => setStoreReport(e.target.checked)}
+                          className="mt-1"
+                        />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Store generated report in cloud</p>
+                          <p className="text-xs text-muted-foreground">Only enable this if you want the generated PDF report saved to cloud storage.</p>
+                        </div>
+                      </label>
+                    </div>
+
                     <p className="text-xs text-muted-foreground mt-6">
                       Supported format: PDF • Maximum size: 50MB
                     </p>
@@ -299,8 +331,8 @@ function Upload() {
     transition={{ duration: 0.3 }}
   />
                         </div>
-                        <p className="mt-3 text-sm text-muted-foreground">
-                          File uploaded. The backend now extracts text, detects claims, verifies them, stores the source PDF in S3, and saves metadata in Supabase.
+                          <p className="mt-3 text-sm text-muted-foreground">
+                          File uploaded. The backend now extracts text, detects claims, verifies them, and saves summary data in Supabase. Cloud storage runs only if you enable it above.
                         </p>
                       </div>
                     </div>}
