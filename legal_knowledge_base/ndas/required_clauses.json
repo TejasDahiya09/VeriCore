@@ -1,0 +1,20 @@
+{
+  "document_type": "nda",
+  "mandatory_clauses": [
+    {
+      "clause_name": "Definition of Confidential Information",
+      "keywords": ["confidential information", "proprietary information"],
+      "risk_if_missing": "High"
+    },
+    {
+      "clause_name": "Obligations of Receiving Party",
+      "keywords": ["obligation", "recipient", "use only for"],
+      "risk_if_missing": "High"
+    },
+    {
+      "clause_name": "Term/Duration",
+      "keywords": ["term", "duration", "period"],
+      "risk_if_missing": "Medium"
+    }
+  ]
+}

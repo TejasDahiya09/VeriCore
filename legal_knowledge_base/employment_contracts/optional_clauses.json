@@ -1,0 +1,15 @@
+{
+  "document_type": "employment_contract",
+  "optional_clauses": [
+    {
+      "clause_name": "Probation",
+      "keywords": ["probation", "probationary period"],
+      "description": "Defines probation duration and terms."
+    },
+    {
+      "clause_name": "Non-compete",
+      "keywords": ["non-compete", "restraint"],
+      "description": "Restricts post-employment competitive activity (jurisdiction sensitive)."
+    }
+  ]
+}

@@ -1,0 +1,802 @@
+[
+  {
+    "concept_id": "KF001",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "general legal principle",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A lease agreement defines the rights and obligations of landlord and tenant."
+  },
+  {
+    "concept_id": "KF001",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "general legal principle",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "A lease agreement establishes legally enforceable obligations between landlord and tenant."
+  },
+  {
+    "concept_id": "KF002",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A written contract is legally enforceable if both parties consent to the terms."
+  },
+  {
+    "concept_id": "KF002",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "A written contract constitutes a binding agreement upon mutual assent of parties."
+  },
+  {
+    "concept_id": "KF003",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A tenant is required to pay rent according to the terms of the lease agreement."
+  },
+  {
+    "concept_id": "KF003",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Periodic rent payment constitutes an essential obligation of the tenant."
+  },
+  {
+    "concept_id": "KF004",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A landlord must provide notice before terminating a tenancy agreement."
+  },
+  {
+    "concept_id": "KF004",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Termination of tenancy generally requires prior notice to the tenant."
+  },
+  {
+    "concept_id": "KF005",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A contract requires an offer, acceptance, and consideration."
+  },
+  {
+    "concept_id": "KF005",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Contract formation requires mutual offer, acceptance, and valuable consideration."
+  },
+  {
+    "concept_id": "KF006",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "housing regulations",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A landlord is responsible for maintaining habitable living conditions."
+  },
+  {
+    "concept_id": "KF006",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "housing regulations",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "The landlord bears the duty to maintain premises in habitability standards."
+  },
+  {
+    "concept_id": "KF007",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy practices",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Security deposits are typically refundable at the end of a lease."
+  },
+  {
+    "concept_id": "KF007",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "tenancy practices",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Security deposits constitute refundable funds absent deductions for damages."
+  },
+  {
+    "concept_id": "KF008",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "lease agreements",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A tenant must follow the terms stated in the rental agreement."
+  },
+  {
+    "concept_id": "KF008",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "lease agreements",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Tenants bear the obligation to comply with lease agreement provisions."
+  },
+  {
+    "concept_id": "KF009",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Contracts become binding when both parties agree to the terms."
+  },
+  {
+    "concept_id": "KF009",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Contract enforceability arises from mutual assent to agreed terms."
+  },
+  {
+    "concept_id": "KF010",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Eviction generally requires legal notice before enforcement in India."
+  },
+  {
+    "concept_id": "KF010",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Eviction proceedings necessitate proper legal notice to the tenant in India."
+  },
+  {
+    "concept_id": "KF011",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "dispute resolution",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Lease disputes can be resolved through legal arbitration or court proceedings in India."
+  },
+  {
+    "concept_id": "KF011",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "dispute resolution",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Lease disputes shall be adjudicated through legal remedies available in courts in India."
+  },
+  {
+    "concept_id": "KF012",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "A landlord cannot arbitrarily increase rent without proper notice in India."
+  },
+  {
+    "concept_id": "KF012",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Rent modification requires adherence to statutory notice periods and procedures in India."
+  },
+  {
+    "concept_id": "KF013",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenant rights",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Tenants have rights to privacy within rented premises in India."
+  },
+  {
+    "concept_id": "KF013",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "tenant rights",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Tenant privacy rights protect against unreasonable landlord intrusion in India."
+  },
+  {
+    "concept_id": "KF014",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "building codes",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Property repairs initiated by landlord must meet building codes and standards in India."
+  },
+  {
+    "concept_id": "KF014",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "building codes",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "Repairs executed by landlords shall comply with applicable building standards in India."
+  },
+  {
+    "concept_id": "KF015",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "The Indian Contract Act of 1872 governs many contractual agreements in India."
+  },
+  {
+    "concept_id": "KF015",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that The Indian Contract Act of 1872 governs many contractual agreements in India."
+  },
+  {
+    "concept_id": "KF016",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "property practice",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Rent agreements in India often require written documentation."
+  },
+  {
+    "concept_id": "KF016",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "property practice",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Rent agreements in India often require written documentation."
+  },
+  {
+    "concept_id": "KF017",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian procedure",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Property disputes in India may be resolved through civil courts."
+  },
+  {
+    "concept_id": "KF017",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian procedure",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Property disputes in India may be resolved through civil courts."
+  },
+  {
+    "concept_id": "KF018",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Transfer of Property Act",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "The Transfer of Property Act regulates property transfers in India."
+  },
+  {
+    "concept_id": "KF018",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Transfer of Property Act",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that The Transfer of Property Act regulates property transfers in India."
+  },
+  {
+    "concept_id": "KF019",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "rental practice",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Rental agreements in India commonly specify duration and rent amount."
+  },
+  {
+    "concept_id": "KF019",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "rental practice",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Rental agreements in India commonly specify duration and rent amount."
+  },
+  {
+    "concept_id": "KF077",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "intellectual property",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Copyright protects original works from unauthorized use."
+  },
+  {
+    "concept_id": "KF077",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "intellectual property",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Copyright protects original works from unauthorized use."
+  },
+  {
+    "concept_id": "KF021",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "economics",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Interest rates influence the cost of borrowing money."
+  },
+  {
+    "concept_id": "KF021",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "economics",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Interest rates influence the cost of borrowing money."
+  },
+  {
+    "concept_id": "KF022",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "economics",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Inflation refers to the rise in the general level of prices."
+  },
+  {
+    "concept_id": "KF022",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "economics",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Inflation refers to the rise in the general level of prices."
+  },
+  {
+    "concept_id": "KF023",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "banking",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Banks accept deposits and provide loans to customers."
+  },
+  {
+    "concept_id": "KF023",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "banking",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Banks accept deposits and provide loans to customers."
+  },
+  {
+    "concept_id": "KF029",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "RBI",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "The Reserve Bank of India regulates monetary policy in India."
+  },
+  {
+    "concept_id": "KF029",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "RBI",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that The Reserve Bank of India regulates monetary policy in India."
+  },
+  {
+    "concept_id": "KF030",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian tax system",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "GST is a major indirect tax system implemented in India."
+  },
+  {
+    "concept_id": "KF030",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "TRUE",
+    "source": "Indian tax system",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that GST is a major indirect tax system implemented in India."
+  },
+  {
+    "concept_id": "KF039",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "computer science",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "The internet enables communication between computers worldwide."
+  },
+  {
+    "concept_id": "KF039",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "computer science",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that The internet enables communication between computers worldwide."
+  },
+  {
+    "concept_id": "KF040",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "cybersecurity",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Encryption protects digital information from unauthorized access."
+  },
+  {
+    "concept_id": "KF040",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "cybersecurity",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Encryption protects digital information from unauthorized access."
+  },
+  {
+    "concept_id": "KF041",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "computing",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Software applications run on operating systems."
+  },
+  {
+    "concept_id": "KF041",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "computing",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Software applications run on operating systems."
+  },
+  {
+    "concept_id": "KF042",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "database management",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Databases organize and store large amounts of information."
+  },
+  {
+    "concept_id": "KF042",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "database management",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Databases organize and store large amounts of information."
+  },
+  {
+    "concept_id": "KF043",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "cloud technology",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Cloud computing provides remote access to computing resources."
+  },
+  {
+    "concept_id": "KF043",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "cloud technology",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Cloud computing provides remote access to computing resources."
+  },
+  {
+    "concept_id": "KF031",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "astronomy",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "The Earth revolves around the Sun."
+  },
+  {
+    "concept_id": "KF031",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "astronomy",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that The Earth revolves around the Sun."
+  },
+  {
+    "concept_id": "KF032",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Water is composed of hydrogen and oxygen."
+  },
+  {
+    "concept_id": "KF032",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Water is composed of hydrogen and oxygen."
+  },
+  {
+    "concept_id": "KF033",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "physics",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Gravity attracts objects with mass toward each other."
+  },
+  {
+    "concept_id": "KF033",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "physics",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Gravity attracts objects with mass toward each other."
+  },
+  {
+    "concept_id": "KF034",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "biology",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Photosynthesis converts sunlight into chemical energy in plants."
+  },
+  {
+    "concept_id": "KF034",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "biology",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Photosynthesis converts sunlight into chemical energy in plants."
+  },
+  {
+    "concept_id": "KF035",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Atoms consist of protons, neutrons, and electrons."
+  },
+  {
+    "concept_id": "KF035",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Atoms consist of protons, neutrons, and electrons."
+  },
+  {
+    "concept_id": "KF047",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "medical science",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Vaccines stimulate the immune system to fight diseases."
+  },
+  {
+    "concept_id": "KF047",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "medical science",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Vaccines stimulate the immune system to fight diseases."
+  },
+  {
+    "concept_id": "KF048",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "medical research",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Regular exercise improves cardiovascular health."
+  },
+  {
+    "concept_id": "KF048",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "medical research",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Regular exercise improves cardiovascular health."
+  },
+  {
+    "concept_id": "KF049",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "nutrition science",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Balanced nutrition supports body growth and function."
+  },
+  {
+    "concept_id": "KF049",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "nutrition science",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Balanced nutrition supports body growth and function."
+  },
+  {
+    "concept_id": "KF051",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "geography",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "New Delhi is the capital of India."
+  },
+  {
+    "concept_id": "KF051",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "geography",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that New Delhi is the capital of India."
+  },
+  {
+    "concept_id": "KF052",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "geography",
+    "embedding": [],
+    "style": "plain",
+    "fact_text": "Paris is the capital of France."
+  },
+  {
+    "concept_id": "KF052",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "TRUE",
+    "source": "geography",
+    "embedding": [],
+    "style": "legal",
+    "fact_text": "It is established that It is established that Paris is the capital of France."
+  }
+]

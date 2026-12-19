@@ -1,0 +1,17 @@
+{
+  "document_type": "rent_agreement",
+  "risky_clauses": [
+    {
+      "clause_name": "Unilateral Rent Increase",
+      "keywords": ["increase", "raise", "rent increase", "unilateral"],
+      "risk": "High",
+      "notes": "Clauses allowing uncontrolled rent increases without tenant consent are high risk."
+    },
+    {
+      "clause_name": "Broad Indemnity",
+      "keywords": ["indemnify", "indemnity", "hold harmless"],
+      "risk": "High",
+      "notes": "Overbroad indemnities that shift excessive liability to one party are risky."
+    }
+  ]
+}

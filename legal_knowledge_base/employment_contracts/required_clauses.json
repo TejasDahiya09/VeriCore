@@ -1,0 +1,25 @@
+{
+  "document_type": "employment_contract",
+  "mandatory_clauses": [
+    {
+      "clause_name": "Parties Clause",
+      "keywords": ["employer", "employee", "party"],
+      "risk_if_missing": "High"
+    },
+    {
+      "clause_name": "Salary Clause",
+      "keywords": ["salary", "remuneration", "compensation", "CTC"],
+      "risk_if_missing": "High"
+    },
+    {
+      "clause_name": "Notice Period",
+      "keywords": ["notice period", "termination", "resignation", "notice"],
+      "risk_if_missing": "Medium"
+    },
+    {
+      "clause_name": "Confidentiality",
+      "keywords": ["confidential", "non-disclosure", "proprietary"],
+      "risk_if_missing": "High"
+    }
+  ]
+}

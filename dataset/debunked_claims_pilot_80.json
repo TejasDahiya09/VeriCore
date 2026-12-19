@@ -1,0 +1,802 @@
+[
+  {
+    "concept_id": "DC001",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenant protection law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "A landlord can evict a tenant immediately without notice."
+  },
+  {
+    "concept_id": "DC001",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenant protection law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Landlords possess the authority to expel tenants instantaneously and without advance notification."
+  },
+  {
+    "concept_id": "DC002",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Verbal agreements are never legally binding."
+  },
+  {
+    "concept_id": "DC002",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Oral contracts lack legal enforceability under all circumstances."
+  },
+  {
+    "concept_id": "DC003",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "A tenant can occupy property indefinitely without paying rent."
+  },
+  {
+    "concept_id": "DC003",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenancy law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Perpetual occupation of leased premises without payment constitutes lawful tenancy."
+  },
+  {
+    "concept_id": "DC004",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Contracts require no consideration to be enforceable."
+  },
+  {
+    "concept_id": "DC004",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Contract validity is independent of valuable consideration exchanged between parties."
+  },
+  {
+    "concept_id": "DC005",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "landlord-tenant law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "A landlord can retain security deposits without legal justification in India."
+  },
+  {
+    "concept_id": "DC005",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "landlord-tenant law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Security deposits are non-refundable funds kept by landlords regardless of damage in India."
+  },
+  {
+    "concept_id": "DC006",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "housing rights",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Tenants have no right to request repairs in rental properties in India."
+  },
+  {
+    "concept_id": "DC006",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "housing rights",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Tenants lack statutory entitlement to request maintenance and repairs in India."
+  },
+  {
+    "concept_id": "DC007",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "A contract is binding even without the parties' agreement in India."
+  },
+  {
+    "concept_id": "DC007",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Contract execution is possible without mutual assent of the parties in India."
+  },
+  {
+    "concept_id": "DC008",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "landlord-tenant law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Landlords can dispose of tenant belongings without notice in India."
+  },
+  {
+    "concept_id": "DC008",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "landlord-tenant law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Property abandonment by landlords occurs without statutory safeguards for tenant goods in India."
+  },
+  {
+    "concept_id": "DC009",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Written contracts are never enforceable in India."
+  },
+  {
+    "concept_id": "DC009",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "contract law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Written agreements between parties lack legal enforceability in India."
+  },
+  {
+    "concept_id": "DC010",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "lease law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "An oral lease agreement is never valid in any circumstance."
+  },
+  {
+    "concept_id": "DC010",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "lease law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "Lease agreements executed orally are universally unenforceable."
+  },
+  {
+    "concept_id": "DC011",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian property law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "In India, verbal rent agreements are always illegal."
+  },
+  {
+    "concept_id": "DC011",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian property law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that In India, verbal rent agreements are always illegal."
+  },
+  {
+    "concept_id": "DC012",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The Indian Contract Act does not apply to property transactions in India."
+  },
+  {
+    "concept_id": "DC012",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The Indian Contract Act does not apply to property transactions in India."
+  },
+  {
+    "concept_id": "DC013",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Indian courts never enforce tenant rights in India."
+  },
+  {
+    "concept_id": "DC013",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Indian courts never enforce tenant rights in India."
+  },
+  {
+    "concept_id": "DC014",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "eviction law",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Eviction in India can proceed without going to court."
+  },
+  {
+    "concept_id": "DC014",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "eviction law",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Eviction in India can proceed without going to court."
+  },
+  {
+    "concept_id": "DC015",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian property act",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The Transfer of Property Act does not apply in India."
+  },
+  {
+    "concept_id": "DC015",
+    "domain": "legal",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian property act",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The Transfer of Property Act does not apply in India."
+  },
+  {
+    "concept_id": "DC072",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "IP law error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Copyright provides no protection to original works."
+  },
+  {
+    "concept_id": "DC072",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "IP law error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Copyright provides no protection to original works."
+  },
+  {
+    "concept_id": "DC073",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "IP law error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Patents do not protect inventor rights."
+  },
+  {
+    "concept_id": "DC073",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "IP law error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Patents do not protect inventor rights."
+  },
+  {
+    "concept_id": "DC074",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Contracts can be executed without any formalities."
+  },
+  {
+    "concept_id": "DC074",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "contract law error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Contracts can be executed without any formalities."
+  },
+  {
+    "concept_id": "DC075",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "labor law error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Employment agreements are never necessary."
+  },
+  {
+    "concept_id": "DC075",
+    "domain": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "labor law error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Employment agreements are never necessary."
+  },
+  {
+    "concept_id": "DC016",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "economics",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Interest rates have no effect on borrowing costs."
+  },
+  {
+    "concept_id": "DC016",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "economics",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Interest rates have no effect on borrowing costs."
+  },
+  {
+    "concept_id": "DC017",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "economics",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Inflation decreases prices in the economy."
+  },
+  {
+    "concept_id": "DC017",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "economics",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Inflation decreases prices in the economy."
+  },
+  {
+    "concept_id": "DC018",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "banking",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Banks never provide loans to customers."
+  },
+  {
+    "concept_id": "DC018",
+    "domain": "finance",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "banking",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Banks never provide loans to customers."
+  },
+  {
+    "concept_id": "DC024",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "RBI",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The Reserve Bank of India has no control over monetary policy."
+  },
+  {
+    "concept_id": "DC024",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "RBI",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The Reserve Bank of India has no control over monetary policy."
+  },
+  {
+    "concept_id": "DC025",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian tax system",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "GST does not exist in India."
+  },
+  {
+    "concept_id": "DC025",
+    "domain": "finance",
+    "jurisdiction": "india",
+    "truth_label": "FALSE",
+    "source": "Indian tax system",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that GST does not exist in India."
+  },
+  {
+    "concept_id": "DC034",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "computer science",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The internet only enables communication between nearby computers."
+  },
+  {
+    "concept_id": "DC034",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "computer science",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The internet only enables communication between nearby computers."
+  },
+  {
+    "concept_id": "DC035",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "cybersecurity",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Encryption makes digital information more vulnerable to hacking."
+  },
+  {
+    "concept_id": "DC035",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "cybersecurity",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Encryption makes digital information more vulnerable to hacking."
+  },
+  {
+    "concept_id": "DC036",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "computing",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Software applications run independently of operating systems."
+  },
+  {
+    "concept_id": "DC036",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "computing",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Software applications run independently of operating systems."
+  },
+  {
+    "concept_id": "DC037",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "database management",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Databases randomly lose stored information."
+  },
+  {
+    "concept_id": "DC037",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "database management",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Databases randomly lose stored information."
+  },
+  {
+    "concept_id": "DC038",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "cloud technology",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Cloud computing stores data only on local devices."
+  },
+  {
+    "concept_id": "DC038",
+    "domain": "technology",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "cloud technology",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Cloud computing stores data only on local devices."
+  },
+  {
+    "concept_id": "DC026",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "astronomy",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The Sun revolves around the Earth."
+  },
+  {
+    "concept_id": "DC026",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "astronomy",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The Sun revolves around the Earth."
+  },
+  {
+    "concept_id": "DC027",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Water is not made of hydrogen and oxygen."
+  },
+  {
+    "concept_id": "DC027",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Water is not made of hydrogen and oxygen."
+  },
+  {
+    "concept_id": "DC028",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "physics",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Gravity repels objects with mass."
+  },
+  {
+    "concept_id": "DC028",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "physics",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Gravity repels objects with mass."
+  },
+  {
+    "concept_id": "DC029",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "biology",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Photosynthesis consumes chemical energy."
+  },
+  {
+    "concept_id": "DC029",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "biology",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Photosynthesis consumes chemical energy."
+  },
+  {
+    "concept_id": "DC030",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Atoms consist only of protons."
+  },
+  {
+    "concept_id": "DC030",
+    "domain": "science",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "chemistry",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Atoms consist only of protons."
+  },
+  {
+    "concept_id": "DC042",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "medical misinformation",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Vaccines weaken the immune system permanently."
+  },
+  {
+    "concept_id": "DC042",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "medical misinformation",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Vaccines weaken the immune system permanently."
+  },
+  {
+    "concept_id": "DC043",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "medical misinformation",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Exercise has no effect on cardiovascular health."
+  },
+  {
+    "concept_id": "DC043",
+    "domain": "health",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "medical misinformation",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Exercise has no effect on cardiovascular health."
+  },
+  {
+    "concept_id": "DC046",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic misinformation",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "Mumbai is the capital of India."
+  },
+  {
+    "concept_id": "DC046",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic misinformation",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that Mumbai is the capital of India."
+  },
+  {
+    "concept_id": "DC047",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "London is the capital of Germany."
+  },
+  {
+    "concept_id": "DC047",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that London is the capital of Germany."
+  },
+  {
+    "concept_id": "DC048",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic error",
+    "embedding": [],
+    "style": "plain",
+    "claim_text": "The Amazon River is the longest in Africa."
+  },
+  {
+    "concept_id": "DC048",
+    "domain": "geography",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "geographic error",
+    "embedding": [],
+    "style": "legal",
+    "claim_text": "It is claimed that It is claimed that The Amazon River is the longest in Africa."
+  },
+  {
+    "concept_id": "DC081",
+    "claim_text": "A tenant can waive all statutory rights by verbal statement alone.",
+    "domain": "legal",
+    "style": "plain",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenant rights law",
+    "embedding": []
+  },
+  {
+    "concept_id": "DC081",
+    "claim_text": "A tenant may extinguish all statutory rights solely through oral waiver.",
+    "domain": "legal",
+    "style": "legal",
+    "jurisdiction": "neutral",
+    "truth_label": "FALSE",
+    "source": "tenant rights doctrine",
+    "embedding": []
+  }
+]

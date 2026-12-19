@@ -1,0 +1,41 @@
+{
+  "document_type": "rent_agreement",
+  "mandatory_clauses": [
+    {
+      "clause_name": "Parties Clause",
+      "keywords": ["landlord", "tenant", "party", "lessor", "lessee"],
+      "risk_if_missing": "High",
+      "description": "Identifies the contracting parties with names and addresses."
+    },
+    {
+      "clause_name": "Rent Clause",
+      "keywords": ["rent", "monthly rent", "payment"],
+      "risk_if_missing": "High",
+      "description": "Specifies amount, due date, payment method and frequency."
+    },
+    {
+      "clause_name": "Duration Clause",
+      "keywords": ["term", "lease period", "duration", "commence", "expiry"],
+      "risk_if_missing": "Medium",
+      "description": "Defines the lease start and end dates or notice-based term."
+    },
+    {
+      "clause_name": "Deposit Clause",
+      "keywords": ["security deposit", "deposit", "refundable"],
+      "risk_if_missing": "Medium",
+      "description": "Specifies deposit amount, conditions for refund and deductions."
+    },
+    {
+      "clause_name": "Termination Clause",
+      "keywords": ["terminate", "termination", "notice period", "breach"],
+      "risk_if_missing": "High",
+      "description": "Provides grounds and notice periods for ending the lease."
+    },
+    {
+      "clause_name": "Jurisdiction Clause",
+      "keywords": ["jurisdiction", "governing law", "court"],
+      "risk_if_missing": "Medium",
+      "description": "Specifies applicable law and dispute resolution forum."
+    }
+  ]
+}

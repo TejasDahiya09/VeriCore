@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VerificationResult",
+  "type": "object",
+  "properties": {
+    "document_id": { "type": "string" },
+    "missing_clauses": { "type": "array", "items": { "type": "string" } },
+    "contradictions": { "type": "array", "items": { "type": "object" } },
+    "risk_flags": { "type": "array", "items": { "type": "string" } },
+    "overall_score": { "type": "number" },
+    "generated_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["document_id", "overall_score"]
+}

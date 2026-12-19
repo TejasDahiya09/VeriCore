@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegalDocument",
+  "type": "object",
+  "properties": {
+    "_id": { "type": "string" },
+    "document_type": { "type": "string" },
+    "title": { "type": "string" },
+    "parties": { "type": "array", "items": { "type": "object" } },
+    "jurisdiction": { "type": "string" },
+    "extracted_text": { "type": "string" },
+    "clauses": { "type": "array", "items": { "type": "object" } },
+    "risk_score": { "type": "number" },
+    "verification_status": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["document_type", "extracted_text"]
+}

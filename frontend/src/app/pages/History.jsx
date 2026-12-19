@@ -17,6 +17,30 @@ import { Badge } from "../components/Badge";
 import { Input } from "../components/Input";
 import { motion } from "motion/react";
 import { backendFetch } from "../../lib/backendClient";
+
+function documentConfidence(document) {
+  if (Number.isFinite(document?.avg_confidence)) {
+    return Math.round(document.avg_confidence);
+  }
+
+  const total = Number(document?.total_claims) || 0;
+  if (!total) return 0;
+  return Math.round(((Number(document.safe_count) || 0) / total) * 100);
+}
+
+function documentVerdict(document) {
+  const safe = Number(document?.safe_count) || 0;
+  const risky = Number(document?.risky_count) || 0;
+  const uncertain = Number(document?.uncertain_count) || 0;
+  const error = Number(document?.error_count) || 0;
+
+  if (risky > 0) return "Risky";
+  if (uncertain > 0) return "Uncertain";
+  if (safe > 0) return "Verified";
+  if (error > 0) return "Error";
+  return "Uncertain";
+}
+
 function History() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterVerdict, setFilterVerdict] = useState("All");
@@ -50,13 +74,15 @@ function History() {
     };
   }, []);
 
-  const historyItems = documents.map((item) => ({
+  const visibleDocuments = documents.filter((item) => (Number(item.total_claims) || 0) > 0);
+
+  const historyItems = visibleDocuments.map((item) => ({
     id: item.id,
     fileName: item.file_name || "Untitled.pdf",
     uploadDate: item.created_at,
     claims: item.total_claims || 0,
-    verdict: (item.risky_count || 0) > 0 ? "Risky" : (item.uncertain_count || 0) > 0 ? "Uncertain" : "Verified",
-    confidence: Math.round(((item.safe_count || 0) / Math.max(1, item.total_claims || 1)) * 100),
+    verdict: documentVerdict(item),
+    confidence: documentConfidence(item),
     processingTime: item.processing_time_ms ? `${Math.round(item.processing_time_ms / 1000)}s` : "n/a",
   }));
 
@@ -81,7 +107,7 @@ function History() {
     if (diffDays < 7) return `${diffDays} days ago`;
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   };
-  return <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 p-4 md:p-8">
+  return <div className="min-h-screen bg-background p-4 text-foreground md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {
     /* Header */
@@ -110,7 +136,7 @@ function History() {
   >
             <Card>
               <CardContent className="p-4">
-                <div className="text-2xl font-bold mb-1">{loading ? "..." : documents.length}</div>
+                <div className="text-2xl font-bold mb-1">{loading ? "..." : visibleDocuments.length}</div>
                 <div className="text-xs text-muted-foreground">Total Analyses</div>
               </CardContent>
             </Card>
@@ -123,7 +149,7 @@ function History() {
   >
             <Card>
               <CardContent className="p-4">
-                <div className="text-2xl font-bold mb-1 text-success">{loading ? "..." : documents.filter((a) => (a.risky_count || 0) === 0 && (a.uncertain_count || 0) === 0).length}</div>
+                <div className="text-2xl font-bold mb-1 text-success">{loading ? "..." : visibleDocuments.filter((item) => documentVerdict(item) === "Verified").length}</div>
                 <div className="text-xs text-muted-foreground">Verified</div>
               </CardContent>
             </Card>
@@ -136,7 +162,7 @@ function History() {
   >
             <Card>
               <CardContent className="p-4">
-                <div className="text-2xl font-bold mb-1 text-destructive">{loading ? "..." : documents.filter((a) => (a.risky_count || 0) > 0).length}</div>
+                <div className="text-2xl font-bold mb-1 text-destructive">{loading ? "..." : visibleDocuments.filter((item) => documentVerdict(item) === "Risky").length}</div>
                 <div className="text-xs text-muted-foreground">Risky</div>
               </CardContent>
             </Card>
@@ -177,7 +203,7 @@ function History() {
   />
                 </div>
 
-                <div className="flex gap-2 flex-wrap">
+                <div className="flex flex-wrap gap-2">
                   <Button
     variant={filterVerdict === "All" ? "primary" : "secondary"}
     size="sm"
@@ -207,12 +233,12 @@ function History() {
                     Uncertain
                   </Button>
 
-                  <div className="h-8 w-px bg-border mx-2" />
+                  <div className="hidden h-8 w-px bg-border mx-2 sm:block" />
 
                   <select
     value={sortBy}
     onChange={(e) => setSortBy(e.target.value)}
-    className="px-3 py-1 rounded-lg bg-input-background border border-border text-sm"
+    className="min-h-9 rounded-lg border border-border bg-input-background px-3 py-1 text-sm"
   >
                     <option value="date">Sort by Date</option>
                     <option value="confidence">Sort by Confidence</option>
@@ -232,21 +258,16 @@ function History() {
     transition={{ duration: 0.4, delay: 0.5 }}
     className="space-y-3"
   >
-            {filteredHistory.map((item, index) => <motion.div
-    key={item.id}
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.3, delay: 0.5 + index * 0.05 }}
-  >
+            {filteredHistory.map((item) => <div key={item.id}>
                 <Card className="hover:border-primary/50 transition-all">
                   <CardContent className="p-6">
-                    <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
                       <div className="flex items-start gap-4 flex-1">
                         <div className="size-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                           <FileText className="size-6 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold mb-2 truncate">{item.fileName}</h3>
+                          <h3 className="mb-2 break-words font-semibold">{item.fileName}</h3>
                           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <Calendar className="size-4" />
@@ -261,8 +282,8 @@ function History() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-4 flex-shrink-0">
-                        <div className="text-right">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-shrink-0">
+                        <div className="sm:text-right">
                           <div className="text-sm text-muted-foreground mb-1">Confidence</div>
                           <div className="text-lg font-semibold">{item.confidence}%</div>
                         </div>
@@ -273,7 +294,7 @@ function History() {
                           {item.verdict}
                         </Badge>
 
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <Link to={`/app/results/${item.id}`}>
                             <Button variant="secondary" size="sm" className="gap-2">
                               <Eye className="size-4" />
@@ -290,7 +311,7 @@ function History() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>)}
+              </div>)}
           </motion.div> : <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}

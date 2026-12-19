@@ -1,0 +1,20 @@
+{
+  "document_type": "rent_agreement",
+  "optional_clauses": [
+    {
+      "clause_name": "Maintenance Clause",
+      "keywords": ["maintenance", "repairs", "responsibility"],
+      "description": "Allocates responsibility for repairs and upkeep."
+    },
+    {
+      "clause_name": "Utilities Clause",
+      "keywords": ["utilities", "electricity", "water", "gas", "bills"],
+      "description": "States which utilities are payable by tenant or landlord."
+    },
+    {
+      "clause_name": "Subletting Clause",
+      "keywords": ["sublet", "subletting", "assignment"],
+      "description": "Controls whether the tenant can sublet or assign the lease."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   ArrowLeft,
@@ -6,14 +6,13 @@ import {
   FileText,
   CheckCircle,
   Loader2,
-  Mail,
-  Share2,
   X
 } from "lucide-react";
 import { Button } from "../components/Button";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "../components/Card";
 import { Badge } from "../components/Badge";
 import { motion } from "motion/react";
+import { apiBaseUrl, backendFetch, getAccessToken } from "../../lib/backendClient";
 
 function CloudStorageModal({ isOpen, onYes, onNo, isLoading }) {
   if (!isOpen) return null;
@@ -24,7 +23,7 @@ function CloudStorageModal({ isOpen, onYes, onNo, isLoading }) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2 }}
-        className="bg-white rounded-lg shadow-lg max-w-sm w-full p-6 space-y-4"
+        className="bg-card text-card-foreground rounded-lg shadow-lg max-w-sm w-full p-6 space-y-4"
       >
         <div className="flex items-start justify-between mb-2">
           <h2 className="text-xl font-bold">Save Report to Cloud?</h2>
@@ -37,12 +36,12 @@ function CloudStorageModal({ isOpen, onYes, onNo, isLoading }) {
           Your report is ready! Would you like to store it in cloud storage for archival and sharing?
         </p>
 
-        <div className="p-3 rounded-lg bg-blue-50 border border-blue-200/50 text-sm text-blue-900">
+        <div className="rounded-lg border border-border bg-secondary/40 p-3 text-sm text-muted-foreground">
           <p><strong>💾 Keep a copy:</strong> Store your report permanently in cloud storage</p>
           <p><strong>🎯 Optional:</strong> You can download it now without storing</p>
         </div>
 
-        <div className="flex gap-3 pt-2">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <Button
             variant="ghost"
             className="flex-1"
@@ -84,18 +83,100 @@ function Export() {
   const [reportPdfUrl, setReportPdfUrl] = useState(null);
   const [showCloudStorageModal, setShowCloudStorageModal] = useState(false);
   const [isStoringToCloud, setIsStoringToCloud] = useState(false);
+  const [documentData, setDocumentData] = useState(null);
+  const [isLoadingDocument, setIsLoadingDocument] = useState(true);
+  const [documentError, setDocumentError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    setIsLoadingDocument(true);
+    setDocumentError("");
+
+    backendFetch(`/api/documents/${id}`)
+      .then((response) => {
+        if (active) {
+          setDocumentData(response);
+        }
+      })
+      .catch((fetchError) => {
+        if (active) {
+          setDocumentError(fetchError.message || "Failed to load document details");
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoadingDocument(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  const documentRecord = documentData?.document || null;
+  const claimRows = Array.isArray(documentData?.claims) ? documentData.claims : [];
+  const reportResults = claimRows.map((claim) => ({
+    claim: claim.claim_text || null,
+    verdict: claim.verdict || null,
+    confidence: Number.isFinite(claim.confidence) ? claim.confidence : null,
+    score: Number.isFinite(claim.score) ? claim.score : null,
+    signals: {
+      llm_score: Number.isFinite(claim.llm_score) ? claim.llm_score : null,
+      similarity_score: Number.isFinite(claim.similarity_score) ? claim.similarity_score : null,
+      external_score: Number.isFinite(claim.external_score) ? claim.external_score : null,
+      contradiction_score: Number.isFinite(claim.contradiction_score) ? claim.contradiction_score : null,
+    },
+  }));
+  const reportSummary = {
+    total_claims: Number(documentRecord?.total_claims) || reportResults.length,
+    safe: Number(documentRecord?.safe_count) || 0,
+    risky: Number(documentRecord?.risky_count) || 0,
+    uncertain: Number(documentRecord?.uncertain_count) || 0,
+    errors: 0,
+    processing_time_ms: Number(documentRecord?.processing_time_ms) || null,
+  };
+  const riskyClaims = reportResults
+    .filter((result) => String(result.verdict || "").toUpperCase() === "RISKY")
+    .slice(0, 5)
+    .map((result) => ({
+      claim: result.claim,
+      verdict: result.verdict,
+      score: result.score,
+      confidence: result.confidence,
+    }));
+  const documentTitle = documentRecord?.file_name || "Untitled.pdf";
+  const overallVerdict = reportSummary.risky > 0 ? "Risky" : reportSummary.uncertain > 0 ? "Uncertain" : "Verified";
+  const confidenceValue = reportResults.length > 0
+    ? Math.round(reportResults.reduce((sum, item) => sum + (Number(item.confidence) || 0), 0) / reportResults.length)
+    : 0;
 
   const handleGenerate = async () => {
     setStatus("generating");
     try {
-      const response = await fetch("http://localhost:5000/api/reports/generate-report", {
+      if (!documentRecord) {
+        throw new Error("Document details are still loading. Please try again in a moment.");
+      }
+
+      const accessToken = await getAccessToken();
+      if (!accessToken) {
+        throw new Error("Your session is missing or expired. Please sign in again.");
+      }
+
+      const response = await fetch(`${apiBaseUrl}/api/generate-report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${localStorage.getItem("auth_token") || ""}`
+          "Authorization": `Bearer ${accessToken}`
         },
         body: JSON.stringify({
           document_id: id,
+          file_name: documentTitle,
+          generated_at: new Date().toISOString(),
+          summary: reportSummary,
+          risky_claims: riskyClaims,
+          results: reportResults,
           include_evidence: includeEvidence,
           include_charts: includeCharts,
           include_reasoning: includeReasoning,
@@ -122,14 +203,24 @@ function Export() {
   const handleStoreToCloud = async () => {
     setIsStoringToCloud(true);
     try {
-      const response = await fetch("http://localhost:5000/api/reports/store-report", {
+      const accessToken = await getAccessToken();
+      if (!accessToken) {
+        throw new Error("Your session is missing or expired. Please sign in again.");
+      }
+
+      const response = await fetch(`${apiBaseUrl}/api/store-report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${localStorage.getItem("auth_token") || ""}`
+          "Authorization": `Bearer ${accessToken}`
         },
         body: JSON.stringify({
           document_id: id,
+          file_name: documentTitle,
+          generated_at: new Date().toISOString(),
+          summary: reportSummary,
+          risky_claims: riskyClaims,
+          results: reportResults,
           include_evidence: includeEvidence,
           include_charts: includeCharts,
           include_reasoning: includeReasoning
@@ -171,12 +262,17 @@ function Export() {
         isLoading={isStoringToCloud}
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 p-4 md:p-8">
+      <div className="min-h-screen bg-background p-4 text-foreground md:p-8">
       <div className="max-w-5xl mx-auto space-y-6">
+        {documentError ? (
+          <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+            {documentError}
+          </div>
+        ) : null}
         {
     /* Back Button */
   }
-        <Link to="/app/results/1">
+        <Link to={`/app/results/${id}`}>
           <Button variant="ghost" className="gap-2">
             <ArrowLeft className="size-4" />
             Back to Results
@@ -193,7 +289,7 @@ function Export() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid gap-6 lg:grid-cols-3">
           {
     /* Configuration */
   }
@@ -283,10 +379,10 @@ function Export() {
                     <div className="p-4 rounded-lg bg-secondary/30 border border-border">
                       <h4 className="font-medium mb-2">Executive Summary</h4>
                       <ul className="space-y-1 text-sm text-muted-foreground">
-                        <li>• Document: Q1 Financial Report.pdf</li>
-                        <li>• Total Claims: 5</li>
-                        <li>• Verified: 3 | Risky: 1 | Uncertain: 1</li>
-                        <li>• Average Confidence: 87%</li>
+                        <li>• Document: {isLoadingDocument ? "Loading..." : documentTitle}</li>
+                        <li>• Total Claims: {isLoadingDocument ? "Loading..." : reportSummary.total_claims}</li>
+                        <li>• Verified: {isLoadingDocument ? "Loading..." : `${reportSummary.safe} | Risky: ${reportSummary.risky} | Uncertain: ${reportSummary.uncertain}`}</li>
+                        <li>• Average Confidence: {isLoadingDocument ? "Loading..." : `${confidenceValue}%`}</li>
                       </ul>
                     </div>
 
@@ -342,12 +438,13 @@ function Export() {
     variant="primary"
     className="w-full gap-2"
     onClick={handleGenerate}
+    disabled={isLoadingDocument || !documentRecord}
   >
                         <FileText className="size-5" />
                         Generate Report
                       </Button>
                       <p className="text-xs text-muted-foreground text-center">
-                        This will take approximately 3-5 seconds
+                        Report data is loaded from saved verification records.
                       </p>
                     </>}
 
@@ -379,17 +476,6 @@ function Export() {
                         Download PDF
                       </Button>
 
-                      <div className="space-y-2">
-                        <Button variant="secondary" className="w-full gap-2">
-                          <Mail className="size-5" />
-                          Email Report
-                        </Button>
-                        <Button variant="secondary" className="w-full gap-2">
-                          <Share2 className="size-5" />
-                          Share Link
-                        </Button>
-                      </div>
-
                       <Button
     variant="ghost"
     className="w-full"
@@ -417,25 +503,32 @@ function Export() {
                 <CardContent className="space-y-3">
                   <div>
                     <div className="text-xs text-muted-foreground mb-1">Document</div>
-                    <div className="text-sm font-medium">Q1 Financial Report.pdf</div>
+                    <div className="text-sm font-medium">{isLoadingDocument ? "Loading..." : documentTitle}</div>
                   </div>
                   <div>
                     <div className="text-xs text-muted-foreground mb-1">Analyzed</div>
-                    <div className="text-sm">2 hours ago</div>
+                    <div className="text-sm">
+                      {isLoadingDocument || !documentRecord?.created_at
+                        ? "Loading..."
+                        : new Date(documentRecord.created_at).toLocaleString()}
+                    </div>
                   </div>
                   <div>
                     <div className="text-xs text-muted-foreground mb-1">Overall Verdict</div>
-                    <Badge variant="success">Verified</Badge>
+                    <Badge variant={overallVerdict === "Risky" ? "destructive" : overallVerdict === "Uncertain" ? "warning" : "success"}>
+                      {isLoadingDocument ? "Loading..." : overallVerdict}
+                    </Badge>
                   </div>
                   <div>
                     <div className="text-xs text-muted-foreground mb-1">Confidence</div>
-                    <div className="text-sm font-semibold">94%</div>
+                    <div className="text-sm font-semibold">{isLoadingDocument ? "Loading..." : `${confidenceValue}%`}</div>
                   </div>
                 </CardContent>
               </Card>
             </motion.div>
           </div>
         </div>
+      </div>
       </div>
     </>
   );

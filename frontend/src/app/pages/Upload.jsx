@@ -4,13 +4,25 @@ import { Upload as UploadIcon, FileText, CheckCircle, AlertCircle, Loader2 } fro
 import { Button } from "../components/Button";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "../components/Card";
 import { motion, AnimatePresence } from "motion/react";
-import { backendFetch } from "../../lib/backendClient";
+import { apiBaseUrl, backendFetch, getAccessToken } from "../../lib/backendClient";
 const processingSteps = [
+  {
+    key: "received",
+    label: "Request received",
+    description: "The backend accepted the upload and initialized the verification job.",
+    destination: "Backend API",
+  },
   {
     key: "uploading",
     label: "Upload to backend",
     description: "The PDF moves from your browser to the backend API.",
     destination: "Browser -> Backend",
+  },
+  {
+    key: "storing",
+    label: "Source storage decision",
+    description: "If enabled, the source PDF is uploaded to cloud storage before analysis.",
+    destination: "Cloud storage",
   },
   {
     key: "extracting",
@@ -21,20 +33,14 @@ const processingSteps = [
   {
     key: "detecting",
     label: "Detect claims",
-    description: "The extracted text is split into claim-sized statements.",
-    destination: "Claim detector",
+    description: "Rule-based claim extraction identifies candidate statements from the text.",
+    destination: "Rule engine",
   },
   {
     key: "verifying",
     label: "Verify claims",
     description: "Claims are checked with embeddings, evidence search, and NLI scoring.",
     destination: "Embedding service + MongoDB",
-  },
-  {
-    key: "storing",
-    label: "Store source file in cloud",
-    description: "The original PDF is uploaded to cloud storage.",
-    destination: "Cloud storage",
   },
   {
     key: "saving",
@@ -62,6 +68,8 @@ function Upload() {
   const [error, setError] = useState("");
   const [storeSourceFile, setStoreSourceFile] = useState(false);
   const [storeReport, setStoreReport] = useState(false);
+  const [sampleLoading, setSampleLoading] = useState(false);
+  // LLM feature disabled - detectionMode removed
 
   useEffect(() => {
     return () => {
@@ -84,8 +92,9 @@ function Upload() {
     }
 
     const normalizedStage = job.stage || "extracting";
+    const stageExists = processingSteps.some((step) => step.key === normalizedStage);
     setStatus(job.status === "error" ? "error" : job.status === "complete" ? "complete" : "processing");
-    setCurrentStep(normalizedStage);
+    setCurrentStep(stageExists ? normalizedStage : "extracting");
     setProgress(Number.isFinite(job.progress) ? job.progress : 0);
 
     if (job.status === "complete") {
@@ -189,6 +198,35 @@ function Upload() {
       setStatus("error");
     }
   };
+
+  const handleSampleUploadTest = async () => {
+    setSampleLoading(true);
+    setError("");
+
+    try {
+      const accessToken = await getAccessToken();
+      const response = await fetch(`${apiBaseUrl}/api/sample-upload-test`, {
+        headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to load sample PDF (${response.status})`);
+      }
+
+      const pdfBlob = await response.blob();
+      const sampleFile = new File([pdfBlob], "vericore-sample-claims.pdf", {
+        type: "application/pdf",
+      });
+
+      await handleFile(sampleFile);
+    } catch (sampleError) {
+      setError(sampleError.message || "Failed to run the sample PDF test");
+      setStatus("error");
+    } finally {
+      setSampleLoading(false);
+    }
+  };
+
   const resetUpload = () => {
     setStatus("idle");
     setFileName("");
@@ -197,14 +235,14 @@ function Upload() {
     setCurrentStep("extracting");
   };
   const currentStepIndex = Math.max(0, processingSteps.findIndex((step) => step.key === currentStep));
-  return <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 p-4 md:p-8">
+  return <div className="min-h-screen bg-background p-4 text-foreground md:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         {
     /* Header */
   }
         <div>
-          <h1 className="mb-2 text-3xl font-semibold tracking-tight text-slate-900">Upload Document</h1>
-          <p className="text-slate-600">
+          <h1 className="mb-2 text-3xl font-semibold tracking-tight text-foreground">Upload Document</h1>
+          <p className="text-muted-foreground">
             Upload a PDF document to verify claims and analyze factual accuracy.
           </p>
         </div>
@@ -229,7 +267,7 @@ function Upload() {
                 <CardContent className="p-12">
                   <div className="flex flex-col items-center text-center">
                     <div
-    className={`mb-6 flex size-20 items-center justify-center rounded-full transition-all ${isDragging ? "bg-primary text-primary-foreground" : "bg-gradient-to-br from-indigo-100 to-blue-100 text-primary"}`}
+    className={`mb-6 flex size-20 items-center justify-center rounded-full transition-colors ${isDragging ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
   >
                       <UploadIcon className="size-10" />
                     </div>
@@ -258,7 +296,19 @@ function Upload() {
                       Select PDF File
                     </Button>
 
+                    <Button
+    variant="secondary"
+    onClick={handleSampleUploadTest}
+    className="mt-3 gap-2"
+    disabled={sampleLoading || status === "uploading" || status === "processing"}
+  >
+                      {sampleLoading ? <Loader2 className="size-5 animate-spin" /> : <CheckCircle className="size-5" />}
+                      Run Sample PDF Test
+                    </Button>
+
                     <div className="mt-6 w-full max-w-md space-y-3 rounded-xl border border-border bg-background/80 p-4 text-left">
+                      {/* Detection mode selector disabled - LLM feature disabled for now */}
+
                       <label className="flex items-start gap-3 cursor-pointer">
                         <input
                           type="checkbox"
@@ -288,6 +338,9 @@ function Upload() {
 
                     <p className="text-xs text-muted-foreground mt-6">
                       Supported format: PDF • Maximum size: 50MB
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      Sample test loads a practical PDF that exercises text extraction, OCR fallback, and hybrid claim verification.
                     </p>
                   </div>
                 </CardContent>
@@ -332,7 +385,7 @@ function Upload() {
   />
                         </div>
                           <p className="mt-3 text-sm text-muted-foreground">
-                          File uploaded. The backend now extracts text, detects claims, verifies them, and saves summary data in Supabase. Cloud storage runs only if you enable it above.
+                          File uploaded. The backend now extracts text, runs hybrid claim detection with optional LLM refinement, verifies claims, and saves summary data in Supabase. Cloud storage runs only if you enable it above.
                         </p>
                       </div>
                     </div>}
@@ -411,23 +464,23 @@ function Upload() {
     transition={{ duration: 0.4, delay: 0.2 }}
     className="grid md:grid-cols-3 gap-4"
   >
-            <Card className="border-white/70 shadow-md">
+            <Card className="shadow-md">
               <CardContent className="p-6">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-primary mb-2">&lt; 30s</div>
-                  <p className="text-sm text-muted-foreground">Average processing time</p>
+                  <div className="text-2xl font-bold text-primary mb-2">30-90s</div>
+                  <p className="text-sm text-muted-foreground">Typical processing time</p>
                 </div>
               </CardContent>
             </Card>
-            <Card className="border-white/70 shadow-md">
+            <Card className="shadow-md">
               <CardContent className="p-6">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-primary mb-2">99.2%</div>
-                  <p className="text-sm text-muted-foreground">Verification accuracy</p>
+                  <div className="text-2xl font-bold text-primary mb-2">Legal AI</div>
+                  <p className="text-sm text-muted-foreground">Explainable contract review</p>
                 </div>
               </CardContent>
             </Card>
-            <Card className="border-white/70 shadow-md">
+            <Card className="shadow-md">
               <CardContent className="p-6">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-primary mb-2">AI-Powered</div>
